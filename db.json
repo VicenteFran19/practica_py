@@ -1,0 +1,25 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "title": "Planificación semanal",
+      "date": "2026-04-23",
+      "time": "09:00",
+      "done": false
+    },
+    {
+      "id": 2,
+      "title": "Enviar reporte",
+      "date": "2026-04-22",
+      "time": "17:00",
+      "done": false
+    },
+    {
+      "id": 3,
+      "title": "Cierre de sprint",
+      "date": "2026-04-24",
+      "time": "18:00",
+      "done": true
+    }
+  ]
+}

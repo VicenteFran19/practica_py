@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f6f7fb; color: #222; }
+.app { max-width: 980px; margin: 0 auto; padding: 1rem; }
+.topbar { display: flex; justify-content: space-between; align-items: center; }
+.view-switch button, .navigation button, .actions button {
+  border: 0; border-radius: 10px; padding: .5rem .8rem; cursor: pointer;
+}
+.view-switch button.active { background: #111; color: #fff; }
+.navigation { display: flex; justify-content: space-between; align-items: center; margin: 1rem 0; }
+.calendar.month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .45rem;
+}
+.weekday { text-align: center; font-weight: 600; color: #6b7280; }
+.day-cell {
+  min-height: 108px;
+  text-align: left;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  padding: .45rem;
+  cursor: pointer;
+}
+.day-cell.muted { opacity: .45; }
+.today { outline: 2px solid #2563eb; }
+.day-number { font-weight: 700; display: inline-block; margin-bottom: .25rem; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { border-radius: 7px; padding: .2rem .35rem; margin-bottom: .2rem; font-size: .84rem; }
+.list-row {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: .7rem;
+  margin-bottom: .6rem;
+  cursor: pointer;
+}
+.slot-head { margin-bottom: .4rem; }
+li button {
+  margin-left: .4rem;
+  border: 0;
+  border-radius: 8px;
+  padding: .2rem .5rem;
+}
+.status-scheduled { background: #dbeafe; color: #1d4ed8; }
+.status-done { background: #dcfce7; color: #166534; text-decoration: line-through; }
+.status-overdue { background: #fee2e2; color: #991b1b; }
+.fab {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 0;
+  background: #111;
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.25);
+  display: grid;
+  place-items: center;
+}
+.card {
+  width: min(420px, 92vw);
+  background: #fff;
+  border-radius: 14px;
+  padding: 1rem;
+}
+.card label { display: block; margin-bottom: .6rem; }
+.card input { width: 100%; padding: .45rem; margin-top: .2rem; }
+.actions { display: flex; justify-content: flex-end; gap: .5rem; }

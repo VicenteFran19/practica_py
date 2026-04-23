@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" ng-app="agendaApp">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda Minimalista</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body ng-controller="AgendaController as vm">
+    <main class="app">
+      <header class="topbar">
+        <h1>Agenda</h1>
+        <div class="view-switch">
+          <button ng-class="{active: vm.view === 'month'}" ng-click="vm.changeView('month')">Mes</button>
+          <button ng-class="{active: vm.view === 'week'}" ng-click="vm.changeView('week')">Semana</button>
+          <button ng-class="{active: vm.view === 'day'}" ng-click="vm.changeView('day')">Día</button>
+        </div>
+      </header>
+
+      <section class="navigation">
+        <button ng-click="vm.previous()">←</button>
+        <h2>{{ vm.getRangeTitle() }}</h2>
+        <button ng-click="vm.next()">→</button>
+      </section>
+
+      <section class="calendar month" ng-if="vm.view === 'month'">
+        <div class="weekday" ng-repeat="w in vm.weekdays track by $index">{{ w }}</div>
+        <button
+          class="day-cell"
+          ng-repeat="day in vm.monthCells track by $index"
+          ng-class="{muted: !day.inMonth, today: day.isToday}"
+          ng-click="vm.openAddFromDate(day.date)">
+          <span class="day-number">{{ day.date.getDate() }}</span>
+          <ul>
+            <li ng-repeat="event in vm.eventsByDate[vm.dateKey(day.date)] | limitTo: 3" ng-class="vm.getEventClass(event)">
+              {{ event.title }}
+            </li>
+          </ul>
+        </button>
+      </section>
+
+      <section class="calendar list" ng-if="vm.view !== 'month'">
+        <button
+          class="list-row"
+          ng-repeat="slot in vm.visibleSlots track by $index"
+          ng-class="{today: slot.isToday}"
+          ng-click="vm.openAddFromDate(slot.date)">
+          <div class="slot-head">
+            <strong>{{ slot.label }}</strong>
+          </div>
+          <ul>
+            <li ng-if="!vm.eventsByDate[vm.dateKey(slot.date)]">Sin eventos</li>
+            <li ng-repeat="event in vm.eventsByDate[vm.dateKey(slot.date)]" ng-class="vm.getEventClass(event)">
+              <span>{{ event.time || 'Sin hora' }} · {{ event.title }}</span>
+              <button ng-click="vm.toggleDone(event); $event.stopPropagation()">
+                {{ event.done ? 'Reabrir' : 'Finalizar' }}
+              </button>
+            </li>
+          </ul>
+        </button>
+      </section>
+    </main>
+
+    <button class="fab" ng-click="vm.openAdd()">＋</button>
+
+    <section class="modal" ng-if="vm.showForm">
+      <form class="card" ng-submit="vm.saveEvent()">
+        <h3>Nuevo evento</h3>
+        <label>Título
+          <input type="text" ng-model="vm.form.title" required />
+        </label>
+        <label>Fecha
+          <input type="date" ng-model="vm.form.date" required />
+        </label>
+        <label>Hora
+          <input type="time" ng-model="vm.form.time" />
+        </label>
+        <div class="actions">
+          <button type="button" ng-click="vm.closeForm()">Cancelar</button>
+          <button type="submit">Guardar</button>
+        </div>
+      </form>
+    </section>
+  </body>
+</html>
